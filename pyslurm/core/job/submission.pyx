@@ -168,7 +168,7 @@ cdef class JobSubmitDescription:
                 continue
 
             spec = attr.upper()
-            val = pyenviron.get(f"PYSLURM_JOBDESC_{spec)}")
+            val = pyenviron.get(f"PYSLURM_JOBDESC_{spec}")
             if (val is not None
                     and (getattr(self, attr) is None or overwrite)):
 
@@ -581,7 +581,7 @@ def _parse_dependencies(val):
                 vals = str(vals).split(",")
 
             vals = [str(s) for s in vals]
-            final.append(f"{condition}:{':'.join(vals)}")
+	    final.append(f"{condition}:{':'.join(vals)}")
 
         final = delim.join(final)
 
